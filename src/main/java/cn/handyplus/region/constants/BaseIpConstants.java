@@ -64,6 +64,13 @@ public abstract class BaseIpConstants {
     public final static String TENCENT_API = "https://apis.map.qq.com/ws/location/v1/ip";
 
     /**
+     * InternetData api地址
+     *
+     * @since 2.4.2
+     */
+    public final static String INTERNET_DATA_API = "https://api.internetdata.io/";
+
+    /**
      * IP
      */
     public final static String IP = "ip";

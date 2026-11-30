@@ -57,6 +57,10 @@ public class IpUtil {
             case TENCENT:
                 region = TencentIpUtil.getPlayerRegion(player);
                 break;
+            // 请求 InternetData 模式
+            case INTERNET_DATA:
+                region = InternetDataUtil.getPlayerRegion(player);
+                break;
             default:
                 break;
         }
@@ -104,6 +108,10 @@ public class IpUtil {
             // 请求腾讯地图模式
             case TENCENT:
                 region = TencentIpUtil.getIpRegion(ip);
+                break;
+            // 请求 InternetData 模式
+            case INTERNET_DATA:
+                region = InternetDataUtil.getIpRegion(ip);
                 break;
             default:
                 break;
