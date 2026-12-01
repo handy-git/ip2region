@@ -49,19 +49,23 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 4. [whois](https://whois.pconline.com.cn/) - Online API mode (IPv4/IPv6, free)
 5. [voreApi](https://api.vore.top) - Online API mode (IPv4/IPv6, free)
 6. [tencent](https://lbs.qq.com/) - Tencent Maps online API mode (requires an application Key and SecretKey)
-7. [internetData](https://internetdata.io/) - Online API mode (IPv4/IPv6, free; country and ISP need no key, an optional key adds province and city)
+7. [internetData](https://internetdata.io/) - Online API mode (IPv4/IPv6, free; country and ISP need no key, an optional
+   key adds province and city)
 
 ### Pros and Cons
 
-| Type             | Cost               | Accuracy          | Network Required | IP Support  | Max Level      | Website                                           |
-|------------------|--------------------|-------------------|------------------|-------------|----------------|---------------------------------------------------|
-| offline          | Free               | 99%               | No               | IPv4 & IPv6 | City level     | [Site](https://github.com/lionsoul2014/ip2region) |
-| ipPlus360        | Paid               | 99.999%           | Yes              | IPv4 & IPv6 | District level | [Site](https://mall.ipplus360.com/)               |
-| ipApi            | Free               | 99.9%             | Yes              | IPv4 & IPv6 | City level     | [Site](https://ip-api.com/)                       |
-| whois (1.3.0+)   | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | [Site](https://whois.pconline.com.cn/)            |
-| voreApi (1.3.0+) | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | [Site](https://api.vore.top)                      |
-| tencent          | Per official quota | See official data | Yes              | IPv4        | District level | [Site](https://lbs.qq.com/)                       |
-| internetData     | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | [Site](https://internetdata.io/)                  |
+| Type             | Cost               | Accuracy          | Network Required | IP Support  | Max Level      | Language  | Website                                           |
+|------------------|--------------------|-------------------|------------------|-------------|----------------|-----------|---------------------------------------------------|
+| offline          | Free               | 99%               | No               | IPv4 & IPv6 | City level     | Chinese   | [Site](https://github.com/lionsoul2014/ip2region) |
+| ipPlus360        | Paid               | 99.999%           | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://mall.ipplus360.com/)               |
+| ipApi            | Free               | 99.9%             | Yes              | IPv4 & IPv6 | City level     | 8 options | [Site](https://ip-api.com/)                       |
+| whois (1.3.0+)   | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://whois.pconline.com.cn/)            |
+| voreApi (1.3.0+) | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://api.vore.top)                      |
+| tencent          | Per official quota | See official data | Yes              | IPv4        | District level | Chinese   | [Site](https://lbs.qq.com/)                       |
+| internetData     | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://internetdata.io/)                  |
+
+> ipApi language is controlled by `ipApiLang` in config.yml: en, de, es, pt-BR, fr, ja, zh-CN, ru. Leave it empty to use
+> the API default (en).
 
 ### Special Note
 
@@ -103,7 +107,8 @@ internetDataKey: "your key"
 
 ### Testing Instructions
 
-For offline, ipApi, internetData and tencent modes, add the following in `config.yml` and reload the plugin, then re-login the player:
+For offline, ipApi, internetData and tencent modes, add the following in `config.yml` and reload the plugin, then
+re-login the player:
 
 ```
 testIp: test IP
