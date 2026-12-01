@@ -40,7 +40,7 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 
 ### Data Sources
 
-> The plugin currently supports six methods for getting IP geolocation.
+> The plugin currently supports seven methods for getting IP geolocation.
 > If you have your own ideas or channels, feel free to let me know for integration.
 
 1. offline - Local data source mode (IPv4/IPv6, ~99% accuracy)
@@ -49,6 +49,7 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 4. [whois](https://whois.pconline.com.cn/) - Online API mode (IPv4/IPv6, free)
 5. [voreApi](https://api.vore.top) - Online API mode (IPv4/IPv6, free)
 6. [tencent](https://lbs.qq.com/) - Tencent Maps online API mode (requires an application Key and SecretKey)
+7. [internetData](https://internetdata.io/) - Online API mode (IPv4/IPv6, free; country and ISP need no key, an optional key adds province and city)
 
 ### Pros and Cons
 
@@ -60,6 +61,7 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 | whois (1.3.0+)   | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | [Site](https://whois.pconline.com.cn/)            |
 | voreApi (1.3.0+) | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | [Site](https://api.vore.top)                      |
 | tencent          | Per official quota | See official data | Yes              | IPv4        | District level | [Site](https://lbs.qq.com/)                       |
+| internetData     | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | [Site](https://internetdata.io/)                  |
 
 ### Special Note
 
@@ -90,9 +92,19 @@ tencentAppKey: "application Key"
 tencentAppSecret: "SecretKey"
 ```
 
+For internetData mode, country and ISP (the network name) need no key, see the
+[terms](https://internetdata.io/terms) and [privacy policy](https://internetdata.io/privacy).
+The country name follows `language` (`zh_CN` gives 中国), while province and city stay in English.
+To also get province and city, add a free key from [InternetData](https://app.internetdata.io/auth/signup):
+
+```
+dataSource: internetData
+internetDataKey: "your key"
+```
+
 ### Testing Instructions
 
-For offline, ipApi and tencent modes, add the following in `config.yml` and reload the plugin, then re-login the player:
+For offline, ipApi, internetData and tencent modes, add the following in `config.yml` and reload the plugin, then re-login the player:
 
 ```
 testIp: test IP

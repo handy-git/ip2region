@@ -27,6 +27,8 @@ public enum IpGetTypeEnum {
     VORE_API("voreApi"),
 
     TENCENT("tencent"),
+
+    INTERNET_DATA("internetData"),
     ;
 
     public final String ipGetType;

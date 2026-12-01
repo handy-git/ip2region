@@ -40,7 +40,7 @@
 
 ### 数据来源
 
-> 本插件目前默认有六种方式获取ip归属地
+> 本插件目前默认有七种方式获取ip归属地
 > 如果你有你的想法或渠道也可以让我添加
 
 1. offline 本地数据源模式(支持ipv4/ipv6 99%数据准确性)
@@ -49,6 +49,7 @@
 4. [whois](https://whois.pconline.com.cn/) 在线api模式(支持ipv4/ipv6,免费)
 5. [voreApi](https://api.vore.top) 在线api模式(支持ipv4/ipv6,免费)
 6. [tencent](https://lbs.qq.com/) 腾讯地图在线api模式(需要应用Key和SecretKey)
+7. [internetData](https://internetdata.io/) 在线api模式(支持ipv4/ipv6,免费,国家和运营商不需要Key,填写可选的Key后可获取省份和城市)
 
 ### 优缺点分析
 
@@ -60,6 +61,7 @@
 | whois(1.3.0+)   | 免费    | 99.9%   | 需      | ipv4和ipv6 | 区县级      | [官网](https://whois.pconline.com.cn/)            |
 | voreApi(1.3.0+) | 免费    | 99.9%   | 需      | ipv4和ipv6 | 区县级      | [官网](https://api.vore.top)                      |
 | tencent         | 按官方配额 | 以官方为准   | 需      | ipv4      | 区县级      | [官网](https://lbs.qq.com/)                       |
+| internetData    | 免费    | 以官方为准   | 需      | ipv4和ipv6 | 城市级      | [官网](https://internetdata.io/)                  |
 
 ### 特别说明
 
@@ -88,9 +90,18 @@ tencentAppKey: "应用Key"
 tencentAppSecret: "SecretKey"
 ```
 
+internetData 模式获取国家和运营商(网络名称)不需要Key,详见[服务条款](https://internetdata.io/terms)和[隐私政策](https://internetdata.io/privacy)  
+国家名按 `language` 翻译(`zh_CN` 为 中国),省份和城市为英文  
+如需同时获取省份和城市,请到 [InternetData](https://app.internetdata.io/auth/signup) 免费申请Key并添加如下配置:
+
+```
+dataSource: internetData
+internetDataKey: "你的Key"
+```
+
 ### 测试说明
 
-offline、ipApi和tencent模式 config.yml中添加 然后重载插件后测试玩家重新登录
+offline、ipApi、internetData和tencent模式 config.yml中添加 然后重载插件后测试玩家重新登录
 
 ```
 testIp: 测试IP
