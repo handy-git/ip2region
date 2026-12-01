@@ -94,6 +94,7 @@ tencentAppSecret: "SecretKey"
 
 For internetData mode, country and ISP (the network name) need no key, see the
 [terms](https://internetdata.io/terms) and [privacy policy](https://internetdata.io/privacy).
+The country name follows `language` (`zh_CN` gives 中国), while province and city stay in English.
 To also get province and city, add a free key from [InternetData](https://app.internetdata.io/auth/signup):
 
 ```

@@ -51,4 +51,27 @@ public class InternetDataUtilTest {
         Assertions.assertNull(InternetDataUtil.parseRegion("not json"));
     }
 
+    /**
+     * 国家名按 language 翻译, 省份和城市保持接口的英文
+     */
+    @Test
+    public void parseRegionWithLanguage() {
+        String json = "{\"ip\":\"8.8.8.8\",\"is_bogon\":false,"
+                + "\"location\":{\"continent\":\"NA\",\"country\":\"US\",\"country_name\":\"United States\",\"region\":\"California\",\"city\":\"Mountain View\"},"
+                + "\"asn\":{\"asn\":15169,\"name\":\"Google LLC\",\"domain\":\"google.com\"}}";
+        Assertions.assertEquals("美国|California|Mountain View|Google LLC|0", InternetDataUtil.parseRegion(json, "zh_CN"));
+        Assertions.assertEquals("United States|California|Mountain View|Google LLC|0", InternetDataUtil.parseRegion(json, "en_US"));
+        Assertions.assertEquals("United States|California|Mountain View|Google LLC|0", InternetDataUtil.parseRegion(json, ""));
+    }
+
+    /**
+     * 国家代码无效时用接口的英文名
+     */
+    @Test
+    public void localizeCountryFallback() {
+        Assertions.assertEquals("中国", InternetDataUtil.localizeCountry("CN", "China", "zh_CN"));
+        Assertions.assertEquals("China", InternetDataUtil.localizeCountry("CN", "China", null));
+        Assertions.assertEquals("Somewhere", InternetDataUtil.localizeCountry("C1", "Somewhere", "zh_CN"));
+    }
+
 }

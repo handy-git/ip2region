@@ -91,6 +91,7 @@ tencentAppSecret: "SecretKey"
 ```
 
 internetData 模式获取国家和运营商(网络名称)不需要Key,详见[服务条款](https://internetdata.io/terms)和[隐私政策](https://internetdata.io/privacy)  
+国家名按 `language` 翻译(`zh_CN` 为 中国),省份和城市为英文  
 如需同时获取省份和城市,请到 [InternetData](https://app.internetdata.io/auth/signup) 免费申请Key并添加如下配置:
 
 ```
