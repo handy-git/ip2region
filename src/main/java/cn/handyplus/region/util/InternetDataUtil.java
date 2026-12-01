@@ -72,7 +72,12 @@ public class InternetDataUtil {
      */
     protected static String parseRegion(String json, String language) {
         // 未获取到数据
-        if (StrUtil.isEmpty(json) || !JsonUtil.isTypeJsonObject(json)) {
+        if (StrUtil.isEmpty(json)) {
+            return null;
+        }
+        // 接口返回的是格式化 JSON, 首尾可能带空白或换行
+        json = json.trim();
+        if (!JsonUtil.isTypeJsonObject(json)) {
             return null;
         }
         InternetDataParam param = JsonUtil.toBean(json, InternetDataParam.class);
