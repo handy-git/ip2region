@@ -1,10 +1,18 @@
 package cn.handyplus.region.util;
 
+import cn.handyplus.lib.constants.BaseConstants;
 import cn.handyplus.lib.core.StrUtil;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 public class IpApiUtilTest {
+
+    @BeforeAll
+    public static void create() {
+        BaseConstants.CONFIG = new YamlConfiguration();
+    }
 
     @Test
     public void getIpRegion() {

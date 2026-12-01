@@ -40,7 +40,12 @@ public class IpApiUtil {
             return null;
         }
         try {
-            String json = HttpUtil.get(BaseIpConstants.IP_API_IPV4 + ip + "?lang=zh-CN");
+            String url = BaseIpConstants.IP_API_IPV4 + ip;
+            String lang = BaseConstants.CONFIG.getString("ipApiLang", "zh-CN");
+            if (StrUtil.isNotEmpty(lang)) {
+                url = url + "?lang=" + lang;
+            }
+            String json = HttpUtil.get(url);
             // 未获取到数据
             if (StrUtil.isEmpty(json) || !JsonUtil.isTypeJsonObject(json)) {
                 return null;
