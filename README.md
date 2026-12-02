@@ -40,16 +40,15 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 
 ### Data Sources
 
-> The plugin currently supports seven methods for getting IP geolocation.
+> The plugin currently supports six methods for getting IP geolocation.
 > If you have your own ideas or channels, feel free to let me know for integration.
 
 1. offline - Local data source mode (IPv4/IPv6, ~99% accuracy)
 2. [ipPlus360](https://mall.ipplus360.com/) - Online API mode (IPv4/IPv6, paid)
 3. [ipApi](https://ip-api.com/) - Online API mode (IPv4/IPv6, free with rate limits)
 4. [whois](https://whois.pconline.com.cn/) - Online API mode (IPv4/IPv6, free)
-5. [voreApi](https://api.vore.top) - Online API mode (IPv4/IPv6, free)
-6. [tencent](https://lbs.qq.com/) - Tencent Maps online API mode (requires an application Key and SecretKey)
-7. [internetData](https://internetdata.io/) - Online API mode (IPv4/IPv6, free; country and ISP need no key, an optional
+5. [tencent](https://lbs.qq.com/) - Tencent Maps online API mode (requires an application Key and SecretKey)
+6. [internetData](https://internetdata.io/) - Online API mode (IPv4/IPv6, free; country and ISP need no key, an optional
    key adds province and city)
 
 ### Pros and Cons
@@ -60,7 +59,6 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 | ipPlus360        | Paid               | 99.999%           | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://mall.ipplus360.com/)               |
 | ipApi            | Free               | 99.9%             | Yes              | IPv4 & IPv6 | City level     | 8 options | [Site](https://ip-api.com/)                       |
 | whois (1.3.0+)   | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://whois.pconline.com.cn/)            |
-| voreApi (1.3.0+) | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://api.vore.top)                      |
 | tencent          | Per official quota | See official data | Yes              | IPv4        | District level | Chinese   | [Site](https://lbs.qq.com/)                       |
 | internetData     | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://internetdata.io/)                  |
 

@@ -17,7 +17,6 @@ valueMapping:
 # ipPlus360 在线api模式(支持ipv4/ipv6 付费 必需先购买key填下面)
 # ipApi 在线api模式(支持ipv4/ipv6 免费 限制 每分钟请求 45 次,也就是一分钟服务器同时进45人 官网:https://ip-api.com)
 # whois 在线api模式(支持ipv4/ipv6 免费 太平洋网络IP地址 官网:https://whois.pconline.com.cn)
-# voreApi 在线api模式(支持ipv4/ipv6 免费 vore-Api 官网:https://api.vore.top)
 # tencent 腾讯地图在线api模式(需要申请Key并开启WebServiceAPI签名校验 官网:https://lbs.qq.com)
 # internetData 在线api模式(支持ipv4/ipv6 免费 不需要Key即可获取国家和运营商,填写下面的Key后可获取省份和城市 官网:https://internetdata.io 条款:https://internetdata.io/terms 隐私:https://internetdata.io/privacy)
 dataSource: offline

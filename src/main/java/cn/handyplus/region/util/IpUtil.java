@@ -49,10 +49,6 @@ public class IpUtil {
             case WHOIS:
                 region = WhoisUtil.getPlayerRegion(player);
                 break;
-            // 请求 voreApi 模式
-            case VORE_API:
-                region = VoreApiUtil.getPlayerRegion(player);
-                break;
             // 请求腾讯地图模式
             case TENCENT:
                 region = TencentIpUtil.getPlayerRegion(player);
@@ -100,10 +96,6 @@ public class IpUtil {
             // 请求 Whois 模式
             case WHOIS:
                 region = WhoisUtil.getIpRegion(ip);
-                break;
-            // 请求 voreApi 模式
-            case VORE_API:
-                region = VoreApiUtil.getIpRegion(ip);
                 break;
             // 请求腾讯地图模式
             case TENCENT:

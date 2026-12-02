@@ -24,8 +24,6 @@ public enum IpGetTypeEnum {
 
     WHOIS("whois"),
 
-    VORE_API("voreApi"),
-
     TENCENT("tencent"),
 
     INTERNET_DATA("internetData"),

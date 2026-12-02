@@ -52,13 +52,6 @@ public abstract class BaseIpConstants {
     public final static String WHOIS_API = "https://whois.pconline.com.cn/ipJson.jsp?json=true&ip=";
 
     /**
-     * VORE-API api地址
-     *
-     * @since 1.3.0
-     */
-    public final static String VORE_API = "https://api.vore.top/api/IPdata?ip=";
-
-    /**
      * 腾讯地图 IP 定位 api 地址
      */
     public final static String TENCENT_API = "https://apis.map.qq.com/ws/location/v1/ip";
