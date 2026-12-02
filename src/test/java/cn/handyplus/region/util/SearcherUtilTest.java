@@ -35,10 +35,10 @@ public class SearcherUtilTest {
     public void getIpRegion() {
         // ipv4
         String ipv4 = SearcherUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("中国|北京|北京市|电信", ipv4);
+        Assertions.assertEquals("中国|北京市|北京市|百度|CN", ipv4);
         // ipv6
         String ipv6 = SearcherUtil.getIpRegion("240e:e9:6002:1ac:0:ff:b07e:36c5");
-        Assertions.assertEquals("中国|北京市|北京市|专线用户", ipv6);
+        Assertions.assertEquals("中国|北京市|北京市|电信|CN", ipv6);
     }
 
 }

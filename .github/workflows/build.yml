@@ -31,8 +31,12 @@ jobs:
       - name: Decode and set up Maven settings
         run: echo "${{ secrets.MAVEN_SETTINGS_BASE64 }}" | base64 --decode > $HOME/.m2/settings.xml
 
-      - name: Build with Maven
-        run: mvn --batch-mode clean package -DskipTests
+      - name: Build and test with Maven
+        run: mvn --batch-mode clean package
+        env:
+          INTERNET_DATA_KEY: ${{ secrets.INTERNET_DATA_KEY }}
+          TENCENT_APP_KEY: ${{ secrets.TENCENT_APP_KEY }}
+          TENCENT_APP_SECRET: ${{ secrets.TENCENT_APP_SECRET }}
 
       - name: Extract artifact info
         id: artifact

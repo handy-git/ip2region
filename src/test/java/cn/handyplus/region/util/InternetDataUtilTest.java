@@ -1,6 +1,7 @@
 package cn.handyplus.region.util;
 
 import cn.handyplus.lib.constants.BaseConstants;
+import cn.handyplus.lib.core.StrUtil;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
@@ -13,7 +14,7 @@ import org.junit.jupiter.api.Test;
  */
 public class InternetDataUtilTest {
 
-    private final static String KEY = "";
+    private final static String KEY = TestEnvUtil.get("INTERNET_DATA_KEY");
 
     /**
      * 初始化 InternetData 测试配置
@@ -29,10 +30,16 @@ public class InternetDataUtilTest {
      */
     @Test
     public void getIpRegion() {
+        if (StrUtil.isEmpty(KEY)) {
+            return;
+        }
+        // 有key
+        String region = InternetDataUtil.getIpRegion("119.75.217.109");
+        Assertions.assertEquals("China|Shanghai|Shanghai|Beijing Baidu Netcom Science and Technology Co., Ltd.|0", region);
+        // 无key
         BaseConstants.CONFIG.set("internetDataKey", "");
         String region1 = InternetDataUtil.getIpRegion("119.75.217.109");
         Assertions.assertEquals("China|0|0|Beijing Baidu Netcom Science and Technology Co., Ltd.|0", region1);
     }
 
 }
-

@@ -14,8 +14,8 @@ import org.junit.jupiter.api.Test;
  */
 public class TencentIpUtilTest {
 
-    private final static String APP_KEY = "";
-    private final static String APP_SECRET = "";
+    private final static String APP_KEY = TestEnvUtil.get("TENCENT_APP_KEY");
+    private final static String APP_SECRET = TestEnvUtil.get("TENCENT_APP_SECRET");
 
     /**
      * 初始化腾讯地图测试配置
@@ -32,7 +32,7 @@ public class TencentIpUtilTest {
      */
     @Test
     public void getIpRegion() {
-        if (StrUtil.isEmpty(BaseConstants.CONFIG.getString("tencentAppKey"))) {
+        if (StrUtil.isEmpty(APP_KEY) || StrUtil.isEmpty(APP_SECRET)) {
             return;
         }
         String region = TencentIpUtil.getIpRegion("119.75.217.109");
