@@ -33,7 +33,7 @@ public class InternetDataUtilTest {
         if (StrUtil.isEmpty(KEY)) {
             return;
         }
-        // 有key
+        // 有key 错误错误,有key也没有返回正确的省市
         String region = InternetDataUtil.getIpRegion("119.75.217.109");
         Assertions.assertEquals("China|0|0|Beijing Baidu Netcom Science and Technology Co., Ltd.|0", region);
         // 无key
