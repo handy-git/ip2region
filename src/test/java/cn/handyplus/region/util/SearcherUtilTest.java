@@ -34,11 +34,11 @@ public class SearcherUtilTest {
     @Test
     public void getIpRegion() {
         // ipv4
-        String ipv4 = SearcherUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("中国|北京市|北京市|百度|CN", ipv4);
+        String ipv4 = SearcherUtil.getIpRegion("223.5.5.5");
+        Assertions.assertEquals("中国|浙江省|杭州市|阿里|CN", ipv4);
         // ipv6
-        String ipv6 = SearcherUtil.getIpRegion("240e:e9:6002:1ac:0:ff:b07e:36c5");
-        Assertions.assertEquals("中国|北京市|北京市|电信|CN", ipv6);
+        String ipv6 = SearcherUtil.getIpRegion("2400:3200::1");
+        Assertions.assertEquals("中国|浙江省|杭州市|阿里|CN", ipv6);
     }
 
 }

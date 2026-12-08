@@ -27,11 +27,11 @@ public class Ip2LocationIoUtilTest {
      */
     @Test
     public void getIpRegion() {
-        String ipv4 = Ip2LocationIoUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("China|Beijing|Beijing|Beijing Baidu Netcom Science and Technology Co. Ltd.|0", ipv4);
+        String ipv4 = Ip2LocationIoUtil.getIpRegion("223.5.5.5");
+        Assertions.assertEquals("China|Zhejiang|Hangzhou|Alibaba (US) Technology Co. Ltd.|0", ipv4);
 
-        String ipv6 = Ip2LocationIoUtil.getIpRegion("240e:e9:6002:1ac:0:ff:b07e:36c5");
-        Assertions.assertEquals("China|Hainan|Danzhou|CHINANET Nanjing Jishan IDC network|0", ipv6);
+        String ipv6 = Ip2LocationIoUtil.getIpRegion("2400:3200::1");
+        Assertions.assertEquals("China|Zhejiang|Hangzhou|Alibaba (US) Technology Co. Ltd.|0", ipv6);
     }
 
 }

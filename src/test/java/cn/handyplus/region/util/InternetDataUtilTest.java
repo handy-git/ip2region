@@ -33,13 +33,17 @@ public class InternetDataUtilTest {
         if (StrUtil.isEmpty(KEY)) {
             return;
         }
-        // 有key 错误错误,有key也没有返回正确的省市
-        String region = InternetDataUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("China|0|0|Beijing Baidu Netcom Science and Technology Co., Ltd.|0", region);
+        // 有key
+        String region = InternetDataUtil.getIpRegion("223.5.5.5");
+        Assertions.assertEquals("China|0|0|Alibaba (US) Technology Co., Ltd.|0", region);
+        String regionV6 = InternetDataUtil.getIpRegion("2400:3200::1");
+        Assertions.assertEquals("China|0|0|Alibaba (US) Technology Co., Ltd.|0", regionV6);
         // 无key
         BaseConstants.CONFIG.set("internetDataKey", "");
-        String region1 = InternetDataUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("China|0|0|Beijing Baidu Netcom Science and Technology Co., Ltd.|0", region1);
+        String region1 = InternetDataUtil.getIpRegion("223.5.5.5");
+        Assertions.assertEquals("China|0|0|Alibaba (US) Technology Co., Ltd.|0", region1);
+        String regionV61 = InternetDataUtil.getIpRegion("2400:3200::1");
+        Assertions.assertEquals("China|0|0|Alibaba (US) Technology Co., Ltd.|0", regionV61);
     }
 
 }

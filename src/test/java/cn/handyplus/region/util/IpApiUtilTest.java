@@ -29,11 +29,11 @@ public class IpApiUtilTest {
     public void getIpRegion() {
         BaseConstants.CONFIG.set("ipApiLang", "zh-CN");
         // ipv4
-        String ipv4 = IpApiUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("中国|北京市|北京|Beijing Baidu Netcom Science and Technology Co., Ltd.", ipv4);
+        String ipv4 = IpApiUtil.getIpRegion("223.5.5.5");
+        Assertions.assertEquals("中国|浙江|杭州|Hangzhou Alibaba Advertising Co", ipv4);
         // ipv6
-        String ipv6 = IpApiUtil.getIpRegion("240e:e9:6002:1ac:0:ff:b07e:36c5");
-        Assertions.assertEquals("中国|北京市|北京|China Telecom", ipv6);
+        String ipv6 = IpApiUtil.getIpRegion("2400:3200::1");
+        Assertions.assertEquals("中国|浙江|杭州|Hangzhou Alibaba Advertising Co", ipv6);
     }
 
     /**
@@ -43,11 +43,11 @@ public class IpApiUtilTest {
     public void getIpRegionEn() {
         BaseConstants.CONFIG.set("ipApiLang", "en");
         // ipv4
-        String ipv4 = IpApiUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("China|Beijing|Beijing|Beijing Baidu Netcom Science and Technology Co., Ltd.", ipv4);
+        String ipv4 = IpApiUtil.getIpRegion("223.5.5.5");
+        Assertions.assertEquals("China|Zhejiang|Hangzhou|Hangzhou Alibaba Advertising Co", ipv4);
         // ipv6
-        String ipv6 = IpApiUtil.getIpRegion("240e:e9:6002:1ac:0:ff:b07e:36c5");
-        Assertions.assertEquals("China|Beijing|Beijing|China Telecom", ipv6);
+        String ipv6 = IpApiUtil.getIpRegion("2400:3200::1");
+        Assertions.assertEquals("China|Zhejiang|Hangzhou|Hangzhou Alibaba Advertising Co", ipv6);
     }
 
 }

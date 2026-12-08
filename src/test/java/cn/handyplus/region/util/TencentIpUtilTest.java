@@ -28,15 +28,15 @@ public class TencentIpUtilTest {
     }
 
     /**
-     * 配置凭证后验证真实接口
+     * 配置凭证后验证真实接口, 腾讯地图不支持 ipv6
      */
     @Test
     public void getIpRegion() {
         if (StrUtil.isEmpty(APP_KEY) || StrUtil.isEmpty(APP_SECRET)) {
             return;
         }
-        String region = TencentIpUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("中国|北京市|北京市|0|0", region);
+        String region = TencentIpUtil.getIpRegion("223.5.5.5");
+        Assertions.assertEquals("中国|浙江省|杭州市|0|0", region);
     }
 
 }
