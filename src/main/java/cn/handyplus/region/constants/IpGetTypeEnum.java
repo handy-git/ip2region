@@ -27,6 +27,8 @@ public enum IpGetTypeEnum {
     TENCENT("tencent"),
 
     INTERNET_DATA("internetData"),
+
+    IP2LOCATION_IO("ip2locationIo"),
     ;
 
     public final String ipGetType;

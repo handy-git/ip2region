@@ -57,6 +57,10 @@ public class IpUtil {
             case INTERNET_DATA:
                 region = InternetDataUtil.getPlayerRegion(player);
                 break;
+            // 请求 IP2Location.io 模式
+            case IP2LOCATION_IO:
+                region = Ip2LocationIoUtil.getPlayerRegion(player);
+                break;
             default:
                 break;
         }
@@ -104,6 +108,10 @@ public class IpUtil {
             // 请求 InternetData 模式
             case INTERNET_DATA:
                 region = InternetDataUtil.getIpRegion(ip);
+                break;
+            // 请求 IP2Location.io 模式
+            case IP2LOCATION_IO:
+                region = Ip2LocationIoUtil.getIpRegion(ip);
                 break;
             default:
                 break;
