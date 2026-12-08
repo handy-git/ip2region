@@ -50,6 +50,8 @@
 5. [tencent](https://lbs.qq.com/) 腾讯地图在线api模式(需要应用Key和SecretKey)
 6. [internetData](https://internetdata.io/) 在线api模式
    (支持ipv4/ipv6,免费,国家和运营商不需要Key,填写可选的Key后可获取省份和城市)
+7. [ip2locationIo](https://www.ip2location.io/) 在线api模式
+   (支持ipv4/ipv6,免费,国家、省份、城市和AS名称不需要Key,每天1000次查询,填写可选的免费Key后每月50000次)
 
 ### 优缺点分析
 
@@ -61,6 +63,7 @@
 | whois(1.3.0+)   | 免费       | 99.9%      | 需           | ipv4和ipv6 | 区县级         | 中文     | [官网](https://whois.pconline.com.cn/)            |
 | tencent         | 按官方配额 | 以官方为准 | 需           | ipv4       | 区县级         | 中文     | [官网](https://lbs.qq.com/)                       |
 | internetData    | 免费       | 以官方为准 | 需           | ipv4和ipv6 | 城市级         | 英文     | [官网](https://internetdata.io/)                  |
+| ip2locationIo   | 免费       | 以官方为准 | 需           | ipv4和ipv6 | 城市级         | 英文     | [官网](https://www.ip2location.io/)               |
 
 > ipApi 的语言由 config.yml 的 ipApiLang 控制,可选 en de es pt-BR fr ja zh-CN ru,留空则使用接口默认的 en
 
@@ -100,9 +103,17 @@ dataSource: internetData
 internetDataKey: "你的Key"
 ```
 
+ip2locationIo 模式获取国家、省份、城市和AS名称不需要Key(每天1000次查询)  
+如需提高到每月50000次,请到 [IP2Location.io](https://www.ip2location.io/) 免费申请Key并添加如下配置:
+
+```
+dataSource: ip2locationIo
+ip2locationIoKey: "你的Key"
+```
+
 ### 测试说明
 
-offline、ipApi、internetData和tencent模式 config.yml中添加 然后重载插件后测试玩家重新登录
+offline、ipApi、internetData、ip2locationIo和tencent模式 config.yml中添加 然后重载插件后测试玩家重新登录
 
 ```
 testIp: 测试IP

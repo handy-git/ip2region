@@ -64,6 +64,13 @@ public abstract class BaseIpConstants {
     public final static String INTERNET_DATA_API = "https://api.internetdata.io/";
 
     /**
+     * IP2Location.io api地址
+     *
+     * @since 2.4.3
+     */
+    public final static String IP2LOCATION_IO_API = "https://api.ip2location.io/?ip=";
+
+    /**
      * IP
      */
     public final static String IP = "ip";

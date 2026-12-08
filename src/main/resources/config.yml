@@ -19,6 +19,7 @@ valueMapping:
 # whois 在线api模式(支持ipv4/ipv6 免费 太平洋网络IP地址 官网:https://whois.pconline.com.cn)
 # tencent 腾讯地图在线api模式(需要申请Key并开启WebServiceAPI签名校验 官网:https://lbs.qq.com)
 # internetData 在线api模式(支持ipv4/ipv6 免费 不需要Key即可获取国家和运营商,填写下面的Key后可获取省份和城市 官网:https://internetdata.io 条款:https://internetdata.io/terms 隐私:https://internetdata.io/privacy)
+# ip2locationIo 在线api模式(支持ipv4/ipv6 免费 不需要Key即可获取国家、省份、城市和AS名称,每天1000次查询,填写下面的Key后每月50000次 官网:https://www.ip2location.io)
 dataSource: offline
 
 # ipApi模式 归属地语言 可选值: en de es pt-BR fr ja zh-CN ru 留空则使用接口默认的 en
@@ -35,6 +36,9 @@ tencentAppSecret: ""
 
 # internetData模式 可选的API Key,不填也能使用(只有国家和运营商),填写后可获取省份和城市 免费申请: https://app.internetdata.io/auth/signup
 internetDataKey: ""
+
+# ip2locationIo模式 可选的API Key,不填也能使用 免费申请: https://www.ip2location.io
+ip2locationIoKey: ""
 
 # 是否开启更新提醒,建议开启
 isCheckUpdate: true
