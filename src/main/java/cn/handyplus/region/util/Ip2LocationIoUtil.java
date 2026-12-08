@@ -16,7 +16,7 @@ import java.net.URLEncoder;
  * 对接 IP2Location.io api
  * <a href="https://www.ip2location.io">IP2Location.io</a>
  *
- * @since 2.4.3
+ * @since 2.4.4
  */
 public class Ip2LocationIoUtil {
 

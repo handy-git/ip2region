@@ -66,7 +66,7 @@ public abstract class BaseIpConstants {
     /**
      * IP2Location.io api地址
      *
-     * @since 2.4.3
+     * @since 2.4.4
      */
     public final static String IP2LOCATION_IO_API = "https://api.ip2location.io/?ip=";
 

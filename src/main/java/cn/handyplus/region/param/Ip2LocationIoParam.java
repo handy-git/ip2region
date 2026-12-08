@@ -7,7 +7,7 @@ import lombok.Data;
  * IP2Location.io
  * <a href="https://www.ip2location.io">IP2Location.io</a>
  *
- * @since 2.4.3
+ * @since 2.4.4
  */
 @Data
 public class Ip2LocationIoParam {

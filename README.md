@@ -14,15 +14,15 @@ If this plugin helps you, clicking the ⭐ Star in the upper right corner would 
 
 This plugin currently registers the following PAPI variables (requires: PlaceholderAPI)
 
-| Variable                    | Description                | Example            |
-|-----------------------------|----------------------------|--------------------|
-| %ip2region_region%          | Overall region             | China              |
-| %ip2region_national%        | Country                    | China              |
-| %ip2region_provincial%      | Province                   | Shanghai           |
-| %ip2region_municipal%       | City                       | Shanghai City      |
-| %ip2region_serviceProvider% | ISP                        | China Telecom      |
-| %ip2region_ip%              | Player current IP (1.0.8+) | 127.0.0.1          |
-| %ip2region_district%        | District (1.1.0+)          | Songjiang (1.1.0+) |
+| Variable                    | Description       | Example       |
+|-----------------------------|-------------------|---------------|
+| %ip2region_region%          | Overall region    | China         |
+| %ip2region_national%        | Country           | China         |
+| %ip2region_provincial%      | Province          | Shanghai      |
+| %ip2region_municipal%       | City              | Shanghai City |
+| %ip2region_serviceProvider% | ISP               | China Telecom |
+| %ip2region_ip%              | Player current IP | 127.0.0.1     |
+| %ip2region_district%        | District          | Songjiang     |
 
 ### Special Notes on PAPI
 
@@ -40,7 +40,7 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 
 ### Data Sources
 
-> The plugin currently supports six methods for getting IP geolocation.
+> The plugin currently supports seven methods for getting IP geolocation.
 > If you have your own ideas or channels, feel free to let me know for integration.
 
 1. offline - Local data source mode (IPv4/IPv6, ~99% accuracy)
@@ -55,23 +55,23 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 
 ### Pros and Cons
 
-| Type             | Cost               | Accuracy          | Network Required | IP Support  | Max Level      | Language  | Website                                           |
-|------------------|--------------------|-------------------|------------------|-------------|----------------|-----------|---------------------------------------------------|
-| offline          | Free               | 99%               | No               | IPv4 & IPv6 | City level     | Chinese   | [Site](https://github.com/lionsoul2014/ip2region) |
-| ipPlus360        | Paid               | 99.999%           | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://mall.ipplus360.com/)               |
-| ipApi            | Free               | 99.9%             | Yes              | IPv4 & IPv6 | City level     | 8 options | [Site](https://ip-api.com/)                       |
-| whois (1.3.0+)   | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://whois.pconline.com.cn/)            |
-| tencent          | Per official quota | See official data | Yes              | IPv4        | District level | Chinese   | [Site](https://lbs.qq.com/)                       |
-| internetData     | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://internetdata.io/)                  |
-| ip2locationIo    | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://www.ip2location.io/)               |
+| Type          | Cost               | Accuracy          | Network Required | IP Support  | Max Level      | Language  | Website                                           |
+|---------------|--------------------|-------------------|------------------|-------------|----------------|-----------|---------------------------------------------------|
+| offline       | Free               | 99%               | No               | IPv4 & IPv6 | City level     | Chinese   | [Site](https://github.com/lionsoul2014/ip2region) |
+| ipPlus360     | Paid               | 99.999%           | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://mall.ipplus360.com/)               |
+| ipApi         | Free               | 99.9%             | Yes              | IPv4 & IPv6 | City level     | 8 options | [Site](https://ip-api.com/)                       |
+| whois         | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://whois.pconline.com.cn/)            |
+| tencent       | Per official quota | See official data | Yes              | IPv4        | District level | Chinese   | [Site](https://lbs.qq.com/)                       |
+| internetData  | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://internetdata.io/)                  |
+| ip2locationIo | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://www.ip2location.io/)               |
 
 > ipApi language is controlled by `ipApiLang` in config.yml: en, de, es, pt-BR, fr, ja, zh-CN, ru. Leave it empty to use
 > the API default (en).
 
 ### Special Note
 
-For offline type starting from plugin version 2.0.0+, data is no longer built-in and needs to be downloaded manually and
-placed in the plugins/ip2region directory.
+For offline type, data is not built-in and needs to be downloaded manually and placed in the plugins/ip2region
+directory.
 
 Baidu Pan: [Click to Access](https://pan.baidu.com/s/1LgFq_gyxzn4u1JdrKS-iJQ?pwd=tpyf)  
 GitHub: [Click to Access](https://github.com/lionsoul2014/ip2region)
@@ -116,7 +116,8 @@ ip2locationIoKey: "your key"
 
 ### Testing Instructions
 
-For offline, ipApi, internetData, ip2locationIo and tencent modes, add the following in `config.yml` and reload the plugin, then
+For offline, ipApi, internetData, ip2locationIo and tencent modes, add the following in `config.yml` and reload the
+plugin, then
 re-login the player:
 
 ```

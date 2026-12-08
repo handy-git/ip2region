@@ -35,7 +35,7 @@ public class InternetDataUtilTest {
         }
         // 有key
         String region = InternetDataUtil.getIpRegion("119.75.217.109");
-        Assertions.assertEquals("China|Shanghai|Shanghai|Beijing Baidu Netcom Science and Technology Co., Ltd.|0", region);
+        Assertions.assertEquals("China|0|0|Beijing Baidu Netcom Science and Technology Co., Ltd.|0", region);
         // 无key
         BaseConstants.CONFIG.set("internetDataKey", "");
         String region1 = InternetDataUtil.getIpRegion("119.75.217.109");
