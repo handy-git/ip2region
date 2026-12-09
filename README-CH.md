@@ -72,7 +72,7 @@
 offline 类型不在内置数据, 需要自己下载后放到 plugins/ip2region 目录下
 
 百度网盘: [点击前往](https://pan.baidu.com/s/1LgFq_gyxzn4u1JdrKS-iJQ?pwd=tpyf)  
-github: [点击前往](https://github.com/lionsoul2014/ip2region)
+github: [点击前往](https://github.com/handy-git/ip2region/tree/master/src/test/resources)
 
 ipPlus360 如需购买,推荐购买城市级  
 [ipv4](https://mall.ipplus360.com/pros/IPVFourGeoAPI)

@@ -74,7 +74,7 @@ For offline type, data is not built-in and needs to be downloaded manually and p
 directory.
 
 Baidu Pan: [Click to Access](https://pan.baidu.com/s/1LgFq_gyxzn4u1JdrKS-iJQ?pwd=tpyf)  
-GitHub: [Click to Access](https://github.com/lionsoul2014/ip2region)
+GitHub: [Click to Access](https://github.com/handy-git/ip2region/tree/master/src/test/resources)
 
 If you choose to purchase ipPlus360, city-level data is recommended:  
 [IPv4](https://mall.ipplus360.com/pros/IPVFourGeoAPI)  
