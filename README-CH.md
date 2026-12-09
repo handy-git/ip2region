@@ -14,15 +14,15 @@
 
 本插件目前注册以下PAPI变量(需:PlaceholderAPI)
 
-| 变量名                         | 显示内容           | 示例          |
-|-----------------------------|----------------|-------------|
-| %ip2region_region%          | 总区域            | 中国          |
-| %ip2region_national%        | 国家             | 中国          |
-| %ip2region_provincial%      | 省              | 上海          |
-| %ip2region_municipal%       | 市              | 上海市         |
-| %ip2region_serviceProvider% | 运营商            | 电信          |
-| %ip2region_ip%              | 玩家当前ip(1.0.8+) | 127.0.0.1   |
-| %ip2region_district%        | 区县(1.1.0+)     | 松江区(1.1.0+) |
+| 变量名                      | 显示内容   | 示例      |
+|-----------------------------|------------|-----------|
+| %ip2region_region%          | 总区域     | 中国      |
+| %ip2region_national%        | 国家       | 中国      |
+| %ip2region_provincial%      | 省         | 上海      |
+| %ip2region_municipal%       | 市         | 上海市    |
+| %ip2region_serviceProvider% | 运营商     | 电信      |
+| %ip2region_ip%              | 玩家当前ip | 127.0.0.1 |
+| %ip2region_district%        | 区县       | 松江区    |
 
 ### PAPI特别说明
 
@@ -40,33 +40,39 @@
 
 ### 数据来源
 
-> 本插件目前默认有六种方式获取ip归属地
+> 本插件目前默认有七种方式获取ip归属地
 > 如果你有你的想法或渠道也可以让我添加
 
 1. offline 本地数据源模式(支持ipv4/ipv6 99%数据准确性)
 2. [ipPlus360](https://mall.ipplus360.com/) 在线api模式(支持ipv4/ipv6,付费)
 3. [ipApi](https://ip-api.com/) 在线api模式(支持ipv4/ipv6,免费但是有分钟请求次数限制)
 4. [whois](https://whois.pconline.com.cn/) 在线api模式(支持ipv4/ipv6,免费)
-5. [voreApi](https://api.vore.top) 在线api模式(支持ipv4/ipv6,免费)
-6. [tencent](https://lbs.qq.com/) 腾讯地图在线api模式(需要应用Key和SecretKey)
+5. [tencent](https://lbs.qq.com/) 腾讯地图在线api模式(需要应用Key和SecretKey)
+6. [internetData](https://internetdata.io/) 在线api模式
+   (支持ipv4/ipv6,免费,国家和运营商不需要Key,填写可选的Key后可获取省份和城市)
+7. [ip2locationIo](https://www.ip2location.io/) 在线api模式
+   (支持ipv4/ipv6,免费,国家、省份、城市和AS名称不需要Key,每天1000次查询,填写可选的免费Key后每月50000次)
 
 ### 优缺点分析
 
-| 类型              | 费用    | 数据准确度   | 是否需要网络 | 支持网络      | 支持级别(最高) | 官网                                              |
-|-----------------|-------|---------|--------|-----------|----------|-------------------------------------------------|
-| offline         | 免费    | 99%     | 不需     | ipv4和ipv6 | 城市级      | [官网](https://github.com/lionsoul2014/ip2region) |
-| ipPlus360       | 付费    | 99.999% | 需      | ipv4和ipv6 | 区县级      | [官网](https://mall.ipplus360.com/)               |
-| ipApi           | 免费    | 99.9%   | 需      | ipv4和ipv6 | 城市级      | [官网](https://ip-api.com/)                       |
-| whois(1.3.0+)   | 免费    | 99.9%   | 需      | ipv4和ipv6 | 区县级      | [官网](https://whois.pconline.com.cn/)            |
-| voreApi(1.3.0+) | 免费    | 99.9%   | 需      | ipv4和ipv6 | 区县级      | [官网](https://api.vore.top)                      |
-| tencent         | 按官方配额 | 以官方为准   | 需      | ipv4      | 区县级      | [官网](https://lbs.qq.com/)                       |
+| 类型          | 费用       | 数据准确度 | 是否需要网络 | 支持网络   | 支持级别(最高) | 返回语言 | 官网                                              |
+|---------------|------------|------------|--------------|------------|----------------|----------|---------------------------------------------------|
+| offline       | 免费       | 99%        | 不需         | ipv4和ipv6 | 城市级         | 中文     | [官网](https://github.com/lionsoul2014/ip2region) |
+| ipPlus360     | 付费       | 99.999%    | 需           | ipv4和ipv6 | 区县级         | 中文     | [官网](https://mall.ipplus360.com/)               |
+| ipApi         | 免费       | 99.9%      | 需           | ipv4和ipv6 | 城市级         | 8种可选  | [官网](https://ip-api.com/)                       |
+| whois         | 免费       | 99.9%      | 需           | ipv4和ipv6 | 区县级         | 中文     | [官网](https://whois.pconline.com.cn/)            |
+| tencent       | 按官方配额 | 以官方为准 | 需           | ipv4       | 区县级         | 中文     | [官网](https://lbs.qq.com/)                       |
+| internetData  | 免费       | 以官方为准 | 需           | ipv4和ipv6 | 城市级         | 英文     | [官网](https://internetdata.io/)                  |
+| ip2locationIo | 免费       | 以官方为准 | 需           | ipv4和ipv6 | 城市级         | 英文     | [官网](https://www.ip2location.io/)               |
+
+> ipApi 的语言由 config.yml 的 ipApiLang 控制,可选 en de es pt-BR fr ja zh-CN ru,留空则使用接口默认的 en
 
 ### 特别说明
 
-offline 类型从插件 2.0.0+开始不在内置数据需要自己下载后放到plugins/ip2region目录下
+offline 类型不在内置数据, 需要自己下载后放到 plugins/ip2region 目录下
 
-123盘: [点击前往](https://www.123865.com/s/9DpPjv-ysdFh)  
-github: [点击前往](https://github.com/lionsoul2014/ip2region)
+百度网盘: [点击前往](https://pan.baidu.com/s/1LgFq_gyxzn4u1JdrKS-iJQ?pwd=tpyf)  
+github: [点击前往](https://github.com/handy-git/ip2region/tree/master/src/test/resources)
 
 ipPlus360 如需购买,推荐购买城市级  
 [ipv4](https://mall.ipplus360.com/pros/IPVFourGeoAPI)
@@ -88,9 +94,26 @@ tencentAppKey: "应用Key"
 tencentAppSecret: "SecretKey"
 ```
 
+internetData 模式获取国家和运营商(网络名称)不需要Key,详见[服务条款](https://internetdata.io/terms)
+和[隐私政策](https://internetdata.io/privacy)  
+如需同时获取省份和城市,请到 [InternetData](https://app.internetdata.io/auth/signup) 免费申请Key并添加如下配置:
+
+```
+dataSource: internetData
+internetDataKey: "你的Key"
+```
+
+ip2locationIo 模式获取国家、省份、城市和AS名称不需要Key(每天1000次查询)  
+如需提高到每月50000次,请到 [IP2Location.io](https://www.ip2location.io/) 免费申请Key并添加如下配置:
+
+```
+dataSource: ip2locationIo
+ip2locationIoKey: "你的Key"
+```
+
 ### 测试说明
 
-offline、ipApi和tencent模式 config.yml中添加 然后重载插件后测试玩家重新登录
+offline、ipApi、internetData、ip2locationIo和tencent模式 config.yml中添加 然后重载插件后测试玩家重新登录
 
 ```
 testIp: 测试IP
