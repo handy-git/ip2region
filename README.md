@@ -48,8 +48,8 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 3. [ipApi](https://ip-api.com/) - Online API mode (IPv4/IPv6, free with rate limits)
 4. [whois](https://whois.pconline.com.cn/) - Online API mode (IPv4/IPv6, free)
 5. [tencent](https://lbs.qq.com/) - Tencent Maps online API mode (requires an application Key and SecretKey)
-6. [internetData](https://internetdata.io/) - Online API mode (IPv4/IPv6, free; country and ISP need no key, an optional
-   key adds province and city)
+6. [internetData](https://internetdata.io/) - Online API mode (IPv4/IPv6, free; country and ISP need no key,
+   province and city need a paid plan's)
 7. [ip2locationIo](https://www.ip2location.io/) - Online API mode (IPv4/IPv6, free; country, province, city and AS name
    need no key, up to 1,000 lookups a day, an optional free key raises that to 50,000 a month)
 
@@ -62,7 +62,7 @@ This plugin currently registers the following PAPI variables (requires: Placehol
 | ipApi         | Free               | 99.9%             | Yes              | IPv4 & IPv6 | City level     | 8 options | [Site](https://ip-api.com/)                       |
 | whois         | Free               | 99.9%             | Yes              | IPv4 & IPv6 | District level | Chinese   | [Site](https://whois.pconline.com.cn/)            |
 | tencent       | Per official quota | See official data | Yes              | IPv4        | District level | Chinese   | [Site](https://lbs.qq.com/)                       |
-| internetData  | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://internetdata.io/)                  |
+| internetData  | Free (city: paid)  | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://internetdata.io/)                  |
 | ip2locationIo | Free               | See official data | Yes              | IPv4 & IPv6 | City level     | English   | [Site](https://www.ip2location.io/)               |
 
 > ipApi language is controlled by `ipApiLang` in config.yml: en, de, es, pt-BR, fr, ja, zh-CN, ru. Leave it empty to use
@@ -99,7 +99,8 @@ tencentAppSecret: "SecretKey"
 
 For internetData mode, country and ISP (the network name) need no key, see the
 [terms](https://internetdata.io/terms) and [privacy policy](https://internetdata.io/privacy).
-To also get province and city, add a free key from [InternetData](https://app.internetdata.io/auth/signup):
+Province and city need the key of a paid plan. A free key answers the same as no key. Add yours from
+[InternetData](https://app.internetdata.io/auth/signup):
 
 ```
 dataSource: internetData
