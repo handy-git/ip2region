@@ -62,7 +62,7 @@
 | ipApi         | 免费       | 99.9%      | 需           | ipv4和ipv6 | 城市级         | 8种可选  | [官网](https://ip-api.com/)                       |
 | whois         | 免费       | 99.9%      | 需           | ipv4和ipv6 | 区县级         | 中文     | [官网](https://whois.pconline.com.cn/)            |
 | tencent       | 按官方配额 | 以官方为准 | 需           | ipv4       | 区县级         | 中文     | [官网](https://lbs.qq.com/)                       |
-| internetData  | 免费       | 以官方为准 | 需           | ipv4和ipv6 | 城市级         | 英文     | [官网](https://internetdata.io/)                  |
+| internetData  | 免费(城市付费) | 以官方为准 | 需           | ipv4和ipv6 | 城市级         | 英文     | [官网](https://internetdata.io/)                  |
 | ip2locationIo | 免费       | 以官方为准 | 需           | ipv4和ipv6 | 城市级         | 英文     | [官网](https://www.ip2location.io/)               |
 
 > ipApi 的语言由 config.yml 的 ipApiLang 控制,可选 en de es pt-BR fr ja zh-CN ru,留空则使用接口默认的 en
@@ -96,7 +96,7 @@ tencentAppSecret: "SecretKey"
 
 internetData 模式获取国家和运营商(网络名称)不需要Key,详见[服务条款](https://internetdata.io/terms)
 和[隐私政策](https://internetdata.io/privacy)  
-如需同时获取省份和城市,请到 [InternetData](https://app.internetdata.io/auth/signup) 免费申请Key并添加如下配置:
+省份和城市需要付费套餐的Key,免费Key与不填Key的结果相同。请到 [InternetData](https://app.internetdata.io/auth/signup) 获取Key并添加如下配置:
 
 ```
 dataSource: internetData
